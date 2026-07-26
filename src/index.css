@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100vw;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: auto !important; /* Disables browser native smooth scroll locking */
+  touch-action: manipulation;
+  background-color: #0B0B0B;
+  color: #ffffff;
+  text-rendering: optimizeSpeed;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.modal-open {
+  overflow: hidden !important;
+  padding-right: var(--scrollbar-width, 0px);
+}
+
+/* HIGH RESOLUTION CRISP IMAGE RENDERING (NO BLUR FILTERS) */
+img {
+  image-rendering: auto;
+  filter: none;
+}
+
+img.card-image,
+.service-card-img,
+.portfolio-card-img,
+#before-after img,
+#gallery img,
+.glass-card img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  image-rendering: auto !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+.hero-slide img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  image-rendering: auto !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+/* Force GPU rasterization on desktop cards & sections */
+.card, .showcase-item, .glass-card, .glass-panel, section {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+@layer base {
+  h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+/* REPLACE HEAVY GRAPHICAL STYLES WITH SOLID BACKGROUNDS AND SIMPLE 1PX BORDERS */
+.glass-panel, .glass-card, .glass-effect {
+  background: rgba(15, 15, 15, 0.95) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  border: 1px solid #222222 !important;
+  border-image: none !important;
+}
+
+.glass-card:hover {
+  border-color: rgba(184, 255, 61, 0.4) !important;
+  box-shadow: none !important;
+}
+
+/* STRIP HEAVY GLOWS & BACKDROP FILTERS GLOBALLY EXCEPT MODALS */
+[class*="backdrop-blur"]:not(.modal-overlay), 
+[style*="backdrop-filter"]:not(.modal-overlay) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* DISABLE POINTER COMPUTATION ON HEAVY RENDER CANVASES WHILE SCROLLING */
+.spec-preview-render svg, .interactive-slider img {
+  pointer-events: none !important;
+}
+
+/* DISABLE ALL AUTO-ANIMATIONS & HEAVY TRANSITIONS ON SCROLL CONTAINERS */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-delay: -1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    background-attachment: initial !important;
+    scroll-behavior: auto !important;
+    transition-delay: 0s !important;
+    transition-duration: 0s !important;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0B0B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B8FF3D;
+}
+
+/* Hero Section Background Image Fit & Text Contrast */
+.hero-slide img,
+#hero img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  display: block !important;
+  image-rendering: -webkit-optimize-contrast !important;
+}
+
+#hero h1 {
+  color: #ffffff !important;
+  text-shadow: none !important;
+}
+
+#hero span.text-\[\#CCFF00\] {
+  color: #CCFF00 !important;
+  text-shadow: none !important;
+  -webkit-text-fill-color: #CCFF00 !important;
+}
+
+#hero p,
+.hero-overlay p {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+/* FIX QUOTE MODAL / POPUP POSITIONING & BACKDROP */
+.modal-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 99999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  background-color: rgba(0, 0, 0, 0.75) !important;
+  overflow-y: auto !important;
+  padding: 16px !important;
+  pointer-events: auto !important;
+}
+
+.modal-card,
+.modal-container {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 520px !important;
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+  margin: auto !important;
+  z-index: 1000000 !important;
+  pointer-events: auto !important;
+  background-color: #121212 !important;
+}
+
+.modal-close-btn,
+.modal-container .modal-close-btn,
+.modal-card .modal-close-btn,
+button.modal-close-btn {
+  position: absolute !important;
+  top: 16px !important;
+  right: 16px !important;
+  left: auto !important;
+  bottom: auto !important;
+  z-index: 50 !important;
+  cursor: pointer !important;
+}
+
+.modal-card input,
+.modal-card select,
+.modal-card textarea,
+.modal-card button,
+.modal-container input,
+.modal-container select,
+.modal-container textarea,
+.modal-container button {
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* CHATBOT POPUP WINDOW Z-INDEX & POSITIONING */
+.ai-chatbot-window {
+  z-index: 10000 !important;
+}
+
+@media screen and (max-width: 768px) {
+  .ai-chatbot-window {
+    right: 20px !important;
+    bottom: 84px !important;
+    width: 320px !important;
+    max-width: calc(100vw - 40px) !important;
+  }
+}
+
+/* STICKY FLOATING ACTION BUTTONS ON MOBILE & DESKTOP */
+.floating-contact-buttons, 
+.floating-actions, 
+.chat-widget-container,
+[class*="floating-"] {
+  position: fixed !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  left: auto !important;
+  top: auto !important;
+  z-index: 9990 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  align-items: flex-end !important;
+  pointer-events: auto !important;
+}
+
+/* Mobile Floating Action Buttons Compact Sizing & Pure Viewport Fixed Dock */
+@media screen and (max-width: 768px) {
+  .floating-contact-buttons, 
+  .floating-actions, 
+  .chat-widget-container,
+  [class*="floating-"] {
+    position: fixed !important;
+    right: 20px !important;
+    bottom: 20px !important;
+    left: auto !important;
+    top: auto !important;
+    z-index: 9999 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    align-items: flex-end !important;
+    pointer-events: auto !important;
+  }
+  .floating-actions a,
+  .floating-actions button {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    max-width: 44px !important;
+    max-height: 44px !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    pointer-events: auto !important;
+  }
+  .floating-actions svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+}

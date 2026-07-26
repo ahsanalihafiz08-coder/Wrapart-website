@@ -1,0 +1,6 @@
+{
+  "name": "WRAPART",
+  "description": "Ultra Premium Vehicle Wrapping, Paint Protection Film (PPF), Window Tinting & Bespoke Styling Studio in Birmingham, UK.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
